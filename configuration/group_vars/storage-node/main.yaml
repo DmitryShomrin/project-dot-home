@@ -3,7 +3,7 @@ docker_daemon_options:
   log-driver: local
 
 # Traefik
-docker_compose_traefik_image_version: v3.3.6
+docker_compose_traefik_image_version: v3.7.18
 docker_compose_traefik_read_timeout: "0s" # disable read timeout
 docker_compose_traefik_labels:
   - "traefik.enable=true" # You can tell Traefik to consider (or not) the container by setting traefik.enable to true or false

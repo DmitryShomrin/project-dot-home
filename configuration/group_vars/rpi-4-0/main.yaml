@@ -49,7 +49,7 @@ docker_compose_pihole_dns_custom_cnames:
   - "pihole-v6-test-0.s5n.dev,test-vm-0.home"
 
 # Traefik
-docker_compose_traefik_image_version: v3.3.6
+docker_compose_traefik_image_version: v3.7.18
 docker_compose_traefik_ca_server: "https://acme-v02.api.letsencrypt.org/directory"
 docker_compose_traefik_labels:
   - "traefik.enable=true" # You can tell Traefik to consider (or not) the container by setting traefik.enable to true or false
