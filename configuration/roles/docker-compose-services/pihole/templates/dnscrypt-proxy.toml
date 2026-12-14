@@ -1,0 +1,41 @@
+log_level = 1
+
+listen_addresses = ['0.0.0.0:5053']
+
+# Use Cloudflare's malware-blocking DoH resolver
+server_names = ['cloudflare-security', 'quad9-doh-ip4-port443-filter-ecs-pri', 'adguard-dns-doh']
+
+# Enable DoH
+doh_servers = true
+
+# Do not use DNSCrypt protocol upstream
+dnscrypt_servers = false
+
+# Do not use Oblivious DoH
+odoh_servers = false
+
+# IPv4 connectivity
+ipv4_servers = true
+ipv6_servers = false
+
+# Resolver selection requirements
+require_dnssec = true
+require_nolog = true
+require_nofilter = false
+
+# Bootstrap resolver (only for initial resolver discovery)
+bootstrap_resolvers = ['1.1.1.1:53', '8.8.8.8:53', '9.9.9.11:53']
+
+# Do not fall back to system DNS
+ignore_system_dns = true
+
+cache = false
+
+[sources]
+
+  [sources.'public-resolvers']
+  urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/public-resolvers.md', 'https://download.dnscrypt.info/resolvers-list/v3/public-resolvers.md']
+  cache_file = 'public-resolvers.md'
+  minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+  refresh_delay = 72
+  prefix = ''

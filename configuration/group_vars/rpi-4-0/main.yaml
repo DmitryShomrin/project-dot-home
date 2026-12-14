@@ -7,8 +7,8 @@ docker_daemon_options:
 
 docker_compose_templates_start: true
 # pi-hole
-docker_compose_pihole_image_version: 2025.11.0
-docker_compose_pihole_cloudflared_image_version: 2025.11.1
+docker_compose_pihole_image_version: 2026.11.0
+docker_compose_pihole_dns_crypt_image_version: 2.1.21
 docker_compose_pihole_web_password: !vault |
           $ANSIBLE_VAULT;1.1;AES256
           63313630353062333837353561303764316265623131613461336439383466636239666639313232
