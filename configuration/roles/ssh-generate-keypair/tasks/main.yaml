@@ -1,0 +1,16 @@
+---
+# No become: the keypair belongs to the connecting user, whose cron job uses it.
+- name: Generate machine keypair
+  community.crypto.openssh_keypair:
+    path: "{{ ssh_keypair_path }}"
+    type: ed25519
+    comment: "{{ inventory_hostname }}"
+    # Re-runs are a no-op. Rotation is deliberate: delete the private key on
+    # the host, re-run, commit the new .pub.
+    regenerate: never
+
+- name: Fetch public key into the repository
+  ansible.builtin.fetch:
+    src: "{{ ssh_keypair_path }}.pub"
+    dest: "{{ ssh_keys_directory }}/machine_{{ inventory_hostname }}.pub"
+    flat: true

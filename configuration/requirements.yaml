@@ -13,6 +13,8 @@ collections:
     version: 10.3.0
   - name: ansible.posix
     version: 1.6.2
+  - name: community.crypto
+    version: 2.22.3
   - name: artis3n.tailscale
     version: 1.0.1
   - name: vladgh.samba

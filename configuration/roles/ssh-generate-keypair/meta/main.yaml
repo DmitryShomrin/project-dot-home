@@ -1,0 +1,6 @@
+---
+dependencies: []
+galaxy_info:
+  author: DmitryShomrin
+  description: Generate machine SSH keypairs and collect public keys
+  company: DmitryShomrin

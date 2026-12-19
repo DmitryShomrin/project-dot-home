@@ -1,0 +1,10 @@
+---
+# Anchored on inventory_dir, not a bare relative path: lookup('file', ...)
+# resolves relative to the playbook directory, and playbooks live at two
+# depths (playbooks/ and playbooks/machines/). inventory_dir is always
+# the configuration/ directory.
+ssh_keys_directory: "{{ inventory_dir }}/files/ssh-keys"
+
+# Empty defaults make the role a no-op on a host with no grants.
+ssh_identities: {}
+ssh_access: []

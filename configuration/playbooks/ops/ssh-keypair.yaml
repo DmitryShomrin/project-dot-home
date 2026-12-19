@@ -1,0 +1,37 @@
+---
+# Generate machine keypairs and collect host keys. Run deliberately, not on
+# every configuration run - it writes files back into the repository, which
+# must then be committed.
+#
+#   ansible-playbook playbooks/ops/ssh-keypair.yaml
+#   ansible-playbook playbooks/ops/ssh-keypair.yaml --tags ssh-hostkeys
+#
+# --tags ssh-keypair   generate machine keys only
+# --tags ssh-hostkeys  re-collect host keys only (after rebuilding a VM)
+#
+# Afterwards, commit the fetched .pub files and run ops/ssh-keys.yaml to
+# distribute them.
+- hosts: all
+  roles:
+    # Self-selecting: runs only on hosts named by a machine identity's
+    # generate_on. Adding a machine identity therefore needs no edit here.
+    # selectattr('...generate_on', 'defined') skips machine identities that
+    # have no generate_on (e.g. a pre-existing key added by hand).
+    - role: ssh-generate-keypair
+      when: inventory_hostname in (
+              ssh_identities | dict2items
+              | selectattr('value.type', 'eq', 'machine')
+              | selectattr('value.generate_on', 'defined')
+              | map(attribute='value.generate_on') | list )
+      tags: [ ssh-generate-keypair ]
+
+  tasks:
+    # Collected from every host so that any host may later be made a target.
+    # Fetched over the authenticated Ansible connection rather than via
+    # ssh-keyscan, which would accept whatever answers on the wire.
+    - name: Fetch host public key into the repository
+      ansible.builtin.fetch:
+        src: /etc/ssh/ssh_host_ed25519_key.pub
+        dest: "{{ ssh_keys_directory }}/hostkey_{{ inventory_hostname }}.pub"
+        flat: true
+      tags: [ ssh-hostkeys ]

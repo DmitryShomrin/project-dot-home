@@ -1,0 +1,45 @@
+---
+- name: Validate that every grant references a known identity
+  ansible.builtin.assert:
+    that: item.identity in ssh_identities
+    fail_msg: "ssh_access references unknown identity '{{ item.identity }}'"
+  loop: "{{ ssh_access }}"
+  loop_control:
+    label: "{{ item.identity }}"
+  run_once: true
+  delegate_to: localhost
+  become: false
+
+# exclusive: false - keys added by hand in the past are left alone. Removing
+# a key requires `state: absent` on its grant; deleting the grant does nothing.
+- name: Manage authorized keys
+  ansible.posix.authorized_key:
+    user: "{{ item.user | default(ansible_user) }}"
+    key: "{{ lookup('file', ssh_keys_directory ~ '/' ~ ssh_identities[item.identity].file) }}"
+    comment: "{{ item.identity }}"
+    key_options: "{{ item.options | default(omit) }}"
+    state: "{{ item.state | default('present') }}"
+    exclusive: false
+  loop: "{{ ssh_access }}"
+  loop_control:
+    # Keeps 700-character keys out of the terminal
+    label: "{{ item.identity }} -> {{ item.user | default(ansible_user) }}"
+  when: >-
+    'all' in ([item.hosts] | flatten)
+    or inventory_hostname in ([item.hosts] | flatten)
+    or ([item.hosts] | flatten | intersect(group_names) | length > 0)
+
+# Seeded from host keys fetched by ops/ssh-keypair.yaml, rather than
+# ssh-keyscan, which accepts whatever answers on the wire.
+#
+# Keyed on ansible_host (the IP) because known_hosts matches the literal
+# string the client typed, and rsync-backup.sh is invoked with an IP.
+- name: Trust hosts this machine must connect to
+  ansible.builtin.known_hosts:
+    path: "{{ ansible_env.HOME }}/.ssh/known_hosts"
+    name: "{{ hostvars[item].ansible_host }}"
+    key: "{{ hostvars[item].ansible_host }} {{ lookup('file', ssh_keys_directory ~ '/hostkey_' ~ item ~ '.pub') }}"
+    state: present
+  loop: "{{ ssh_known_hosts_targets }}"
+  loop_control:
+    label: "{{ item }} ({{ hostvars[item].ansible_host }})"

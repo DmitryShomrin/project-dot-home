@@ -1,0 +1,13 @@
+---
+# Apply SSH authorized_keys and known_hosts from the key inventory.
+#
+#   ansible-playbook playbooks/ops/ssh-keys.yaml
+#   ansible-playbook playbooks/ops/ssh-keys.yaml --limit rpi-4-0 --check --diff
+#
+# Keys and grants: group_vars/all/ssh-keys.yaml
+#
+# Facts are gathered - the known_hosts task needs ansible_env.HOME.
+- hosts: all
+  roles:
+    - role: ssh-authorized-keys
+      tags: [ ssh-keys ]
