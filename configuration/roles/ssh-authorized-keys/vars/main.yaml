@@ -1,0 +1,23 @@
+---
+# Hosts this machine holds a grant against - i.e. the hosts it must be able
+# to SSH into, and therefore must trust in known_hosts.
+#
+# A grant's `hosts` may name a group or a single host, so both are resolved:
+#   - map('extract', groups) expands a group name to its members, but yields
+#     Undefined for a bare hostname; map('default', []) turns those into [].
+#   - the union term adds back every entry that is NOT a group name.
+# Without the second half, a grant written against a host rather than a group
+# would silently get no known_hosts entry - a failure that only surfaces as a
+# hung cron job.
+#
+# 'all' needs no special case: it is a group key, so it expands normally.
+_ssh_known_hosts_raw: >-
+  {{ ssh_access
+     | selectattr('identity', 'eq', inventory_hostname)
+     | map(attribute='hosts') | flatten | unique | list }}
+
+ssh_known_hosts_targets: >-
+  {{ (_ssh_known_hosts_raw | map('extract', groups) | map('default', [])
+      | flatten)
+     | union(_ssh_known_hosts_raw | difference(groups.keys() | list))
+     | unique | list }}

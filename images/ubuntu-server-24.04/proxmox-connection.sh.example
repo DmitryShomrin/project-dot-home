@@ -1,0 +1,18 @@
+# Template. Copy to proxmox-connection.sh (gitignored) and fill in:
+#
+#   cp proxmox-connection.sh.example proxmox-connection.sh
+#   source proxmox-connection.sh
+#
+# Never commit the filled-in copy.
+
+# Set Proxmox API url
+export PROXMOX_URL="https://192.168.1.250:8006/api2/json"
+
+# Create environment variable with Proxmox credentials
+export PROXMOX_PASSWORD=""
+
+# Console password hash for the admin user in the built image.
+# Generate with: mkpasswd --method=SHA-512 --rounds=500000
+# Leave empty to build an image whose admin account is locked and reachable
+# by SSH key only. Single quotes matter - the hash contains $.
+export PKR_VAR_admin_password_hash=''

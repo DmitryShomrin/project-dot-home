@@ -1,5 +1,9 @@
 - hosts: all
   roles:
+    # First: key access before anything else. No become - keys go to the
+    # connecting user's own ~/.ssh/.
+    # - role: ssh-authorized-keys
+    #   tags: [ ssh-keys ]
     - role: geerlingguy.docker
       become: yes
       tags: [ docker ]

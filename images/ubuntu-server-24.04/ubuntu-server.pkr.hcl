@@ -21,6 +21,45 @@ variable "proxmox_node" {
     default = "proxmox-0"
 }
 
+# Public keys baked into the image, by filename in
+# configuration/files/ssh-keys/. Only the machines that must reach a VM before
+# Ansible first runs belong here; everything else is installed later by the
+# ssh-authorized-keys role.
+#
+# The key matching ssh_private_key_file below MUST be in this list, or the
+# build cannot connect and times out after ssh_timeout.
+variable "bootstrap_key_files" {
+    type    = list(string)
+    default = ["dmitry-bootstrap.pub"]
+}
+
+# Console password hash for the admin user. Never commit a value here - supply
+# it at build time, either way:
+#
+#   export PKR_VAR_admin_password_hash='$6$rounds=500000$...'
+#   packer build -var-file=credentials.pkrvars.hcl .
+#
+# (credentials* is gitignored.) Generate with:
+#
+#   mkpasswd --method=SHA-512 --rounds=500000
+#
+# Left empty, the admin account is created with no password and locked -
+# SSH key access still works, which is how every machine here is managed.
+variable "admin_password_hash" {
+    type      = string
+    sensitive = true
+    default   = ""
+}
+
+locals {
+    ssh_keys_dir = "${path.root}/../../configuration/files/ssh-keys"
+    # trimspace: a trailing newline inside a YAML list item yields an
+    # authorized_keys entry that looks correct and does not work.
+    bootstrap_keys = [
+        for f in var.bootstrap_key_files : trimspace(file("${local.ssh_keys_dir}/${f}"))
+    ]
+}
+
 # Resource Definiation for the VM Template
 source "proxmox-iso" "ubuntu-server-noble" {
  
@@ -87,7 +126,18 @@ source "proxmox-iso" "ubuntu-server-noble" {
     communicator            = "ssh"
 
     # PACKER Autoinstall Settings
-    http_directory          = "http" 
+    # http_content rather than http_directory: user-data is a template and
+    # must be rendered before it is served. Both files must be listed -
+    # http_content replaces the directory wholesale, and the autoinstall
+    # fetches /meta-data as well as /user-data.
+    http_content = {
+        "/meta-data" = file("${path.root}/http/meta-data")
+        "/user-data" = templatefile("${path.root}/http/user-data.pkrtpl.hcl", {
+            bootstrap_keys      = local.bootstrap_keys
+            admin_password_hash = var.admin_password_hash
+        })
+    }
+
     ssh_username            = "admin"
 
     ssh_private_key_file    = "~/.ssh/id_rsa"

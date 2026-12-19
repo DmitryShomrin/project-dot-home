@@ -1,0 +1,6 @@
+---
+dependencies: []
+galaxy_info:
+  author: DmitryShomrin
+  description: Declarative SSH authorized_keys and known_hosts management
+  company: DmitryShomrin
