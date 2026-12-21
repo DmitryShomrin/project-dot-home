@@ -3,12 +3,11 @@ roles:
   - name: geerlingguy.docker
     version: "7.1.0"
   - name: geerlingguy.nfs
-    src: https://github.com/geerlingguy/ansible-role-nfs
-    version: master
+    version: "2.1.1"
 
 collections:
   - name: prometheus.prometheus
-    version: 0.26.2
+    version: 0.31.0
   - name: community.general
     version: 10.3.0
   - name: ansible.posix
