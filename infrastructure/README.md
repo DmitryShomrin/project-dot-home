@@ -5,11 +5,11 @@ Terraform code for provisioning VMs on Proxmox. Each VM is an independent Terraf
 ## How it fits into the stack
 
 ```
-images/ (Packer)  →  infrastructure/ (Terraform)  →  configuration/ (Ansible)
+vm-images/ (Packer)  →  infrastructure/ (Terraform)  →  configuration/ (Ansible)
 Build VM template     Clone & provision VM            Configure & deploy services
 ```
 
-VMs are cloned from the template built in `images/`. Terraform handles compute resources only — OS configuration and service deployment are handled by Ansible afterwards.
+VMs are cloned from the template built in `vm-images/`. Terraform handles compute resources only — OS configuration and service deployment are handled by Ansible afterwards.
 
 ## Structure
 

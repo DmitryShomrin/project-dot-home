@@ -5,7 +5,7 @@ Ansible code for configuring machines and deploying services. Covers everything 
 ## How it fits into the stack
 
 ```
-images/ (Packer)  →  infrastructure/ (Terraform)  →  configuration/ (Ansible)
+vm-images/ (Packer)  →  infrastructure/ (Terraform)  →  configuration/ (Ansible)
 Build VM template     Clone & provision VM            Configure & deploy services
 ```
 
@@ -57,7 +57,7 @@ configuration/
 
 ## Prerequisites
 
-- Ansible installed (or use the `docker-tools/ansible-ubuntu` container image)
+- Ansible installed (or use the `container-images/ansible-ubuntu` container image)
 - External roles and collections installed:
 
 ```bash
@@ -149,7 +149,7 @@ ansible-playbook playbooks/ops/ssh-keys.yaml --limit <dependent hosts>
 ```
 
 New VMs are seeded at build time from the same `.pub` files — see
-`bootstrap_key_files` in `images/ubuntu-server-24.04/ubuntu-server.pkr.hcl`.
+`bootstrap_key_files` in `vm-images/ubuntu-server-24.04/ubuntu-server.pkr.hcl`.
 That list is deliberately a subset: only the machines that must reach a VM
 before Ansible first runs.
 

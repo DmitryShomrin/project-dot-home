@@ -1,11 +1,13 @@
-# images
+# vm-images
 
 Packer templates for building VM images on Proxmox. These templates produce reusable Proxmox VM templates that are later cloned by Terraform when provisioning new VMs.
+
+Not to be confused with [`container-images/`](../container-images/), which holds Dockerfiles for container images.
 
 ## How it fits into the stack
 
 ```
-images/ (Packer)  →  infrastructure/ (Terraform)  →  configuration/ (Ansible)
+vm-images/ (Packer)  →  infrastructure/ (Terraform)  →  configuration/ (Ansible)
 Build VM template     Clone & provision VM        Configure & deploy services
 ```
 
@@ -118,12 +120,12 @@ The build takes roughly 10–15 minutes. On completion, the template appears in 
 Create a new subdirectory following the same structure:
 
 ```
-images/
+vm-images/
 └── <os-name-version>/
-    ├── files/          # files copied into the VM during build
-    ├── http/           # cloud-init autoinstall config served over HTTP
+    ├── files/                         # files copied into the VM during build
+    ├── http/                          # cloud-init autoinstall config served over HTTP
     │   ├── meta-data
-    │   └── user-data
-    ├── proxmox-connection.sh
+    │   └── user-data.pkrtpl.hcl       # templated at build time (SSH keys, password hash)
+    ├── proxmox-connection.sh.example  # copy to proxmox-connection.sh (gitignored)
     └── <name>.pkr.hcl
 ```

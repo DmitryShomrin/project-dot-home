@@ -7,7 +7,7 @@ configuration/collections
 credentials*
 
 # Packer — real connection script holds secrets; .example is the template
-images/*/proxmox-connection.sh
+vm-images/*/proxmox-connection.sh
 
 # Homepage
 bookmarks.yaml.j2
