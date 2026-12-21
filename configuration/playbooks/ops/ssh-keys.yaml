@@ -8,6 +8,8 @@
 #
 # Facts are gathered - the known_hosts task needs ansible_env.HOME.
 - hosts: all
+  vars:
+    ansible_user: admin
   roles:
     - role: ssh-authorized-keys
       tags: [ ssh-keys ]
