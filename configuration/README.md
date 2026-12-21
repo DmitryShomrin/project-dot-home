@@ -57,7 +57,7 @@ configuration/
 
 ## Prerequisites
 
-- Ansible installed (or use the `container-images/ansible-ubuntu` container image)
+- Ansible installed (or use the `container-images/ansible-python` or `ansible-ubuntu` container image)
 - External roles and collections installed:
 
 ```bash
