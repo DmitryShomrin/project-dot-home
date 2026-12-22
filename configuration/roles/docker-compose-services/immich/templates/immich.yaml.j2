@@ -18,6 +18,8 @@ services:
     volumes:
       # Do not edit the next line. If you want to change the media storage location on your system, edit the value of UPLOAD_LOCATION in the .env file
       - ${UPLOAD_LOCATION}:/data
+      # change the left side to wherever the cache data should be stored
+      - ${SERVER_CACHE_LOCATION}:/cache
       - /etc/localtime:/etc/localtime:ro
     networks:
       - services
@@ -58,7 +60,7 @@ services:
     container_name: immich_redis
     image: {{ docker_compose_immich_redis_image }}
     healthcheck:
-      test: redis-cli ping || exit 1
+      test: redis-cli ping | grep -q PONG || exit 1
     restart: always
     networks:
       - services

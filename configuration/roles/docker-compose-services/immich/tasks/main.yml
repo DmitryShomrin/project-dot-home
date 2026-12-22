@@ -4,13 +4,21 @@
   ansible.builtin.file:
     path: "{{ docker_compose_immich_database_dir }}"
     state: directory
-    mode: '0755'
+    mode: '0750'
     owner: "{{ ansible_user }}"
     group: "{{ ansible_user }}"
 
 - name: Create Immich upload directory
   ansible.builtin.file:
     path: "{{ docker_compose_immich_upload_dir }}"
+    state: directory
+    mode: '0755'
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+
+- name: Create Immich server cache directory
+  ansible.builtin.file:
+    path: "{{ docker_compose_immich_srvr_cache_dir }}"
     state: directory
     mode: '0755'
     owner: "{{ ansible_user }}"

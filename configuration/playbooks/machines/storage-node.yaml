@@ -9,6 +9,7 @@
     - role: vaultwarden
       tags: [ vaultwarden ]
     - role: immich
+      become: true
       tags: [ immich ]
     - role: minio
       tags: [ minio ]
