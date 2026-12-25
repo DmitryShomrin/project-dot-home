@@ -22,7 +22,7 @@ docker_compose_traefik_labels:
 
 # Monitoring
 # grafana
-docker_compose_prometheus_grafana_image_version: 11.6.7
+docker_compose_prometheus_grafana_image_version: 13.4.1
 docker_compose_prometheus_grafana_admin_password: !vault |
           $ANSIBLE_VAULT;1.1;AES256
           63313630353062333837353561303764316265623131613461336439383466636239666639313232
@@ -39,7 +39,7 @@ docker_compose_prometheus_grafana_labels:
   - "traefik.http.services.grafana.loadbalancer.server.port=3000"
   - "traefik.docker.network=services"
 # prometheus
-docker_compose_prometheus_image_version: v3.7.3
+docker_compose_prometheus_image_version: v3.17.0
 docker_compose_prometheus_scrape_config_node_exporter_targets: "[192.168.1.254:9100, 192.168.1.253:9100, 192.168.1.252:9100, 192.168.1.250:9100, 192.168.1.249:9100, 192.168.1.248:9100]"
 docker_compose_prometheus_scrape_config_smartctl_exporter_targets: ['192.168.1.253:9633']
 docker_compose_prometheus_labels:
@@ -52,7 +52,7 @@ docker_compose_prometheus_labels:
   - "traefik.docker.network=services"
 # alertmanager
 docker_compose_prometheus_alertmanager: true
-docker_compose_prometheus_alertmanager_image_version: v0.28.1
+docker_compose_prometheus_alertmanager_image_version: v0.35.1
 docker_compose_prometheus_alertmanager_telegram_bot_token: !vault |
           $ANSIBLE_VAULT;1.1;AES256
           35316334633030303864666331623739363463666135326233666331663462346664633438386637
@@ -94,7 +94,7 @@ docker_compose_postgresql_password: !vault |
 
 # Vaultwarden
 docker_compose_vaultwarden_start: true
-docker_compose_vaultwarden_image_version: 1.36.0
+docker_compose_vaultwarden_image_version: 1.38.0
 docker_compose_vaultwarden_data_dir: "/mnt/raid1/vaultwarden"
 docker_compose_vaultwarden_database_host: postgresql
 docker_compose_vaultwarden_database_user: vaultwarden
@@ -182,10 +182,10 @@ docker_compose_minio_labels:
 # paperless-ngx
 
 docker_compose_paperless_start: true
-docker_compose_paperless_image_version: 3.0.0
+docker_compose_paperless_image_version: 3.6.3
 docker_compose_paperless_broker_image: docker.io/valkey/valkey:9-alpine
-docker_compose_paperless_gotenberg_image_version: 8.34
-docker_compose_paperless_tika_image_version: 3.3.1.0
+docker_compose_paperless_gotenberg_image_version: 8.40
+docker_compose_paperless_tika_image_version: 3.4.0.0
 docker_compose_paperless_domain: "paperless.{{ docker_compose_services_domain }}"
 docker_compose_paperless_admin_user: !vault |
           $ANSIBLE_VAULT;1.1;AES256
